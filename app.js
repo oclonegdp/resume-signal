@@ -104,6 +104,6 @@ document.querySelector('#clear-button').addEventListener('click', () => {
   updateCount(jobInput, document.querySelector('#job-count'));
 });
 document.querySelector('#notify-button').addEventListener('click', () => {
-  message.textContent = 'The full kit is being prepared. The free checker is available now.';
-  document.querySelector('#checker-title').scrollIntoView({ behavior: 'smooth' });
+  message.textContent = 'The full kit is being prepared. Checkout will be connected here after launch.';
+  message.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
