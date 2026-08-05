@@ -103,7 +103,3 @@ document.querySelector('#clear-button').addEventListener('click', () => {
   updateCount(resumeInput, document.querySelector('#resume-count'));
   updateCount(jobInput, document.querySelector('#job-count'));
 });
-document.querySelector('#notify-button').addEventListener('click', () => {
-  message.textContent = 'The full kit is being prepared. Checkout will be connected here after launch.';
-  message.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
