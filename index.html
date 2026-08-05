@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A private, practical resume checker that explains what to improve before you apply." />
+    <title>Resume Signal | The Job Search Operating System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Resume Signal home">
+        <span class="brand-mark">RS</span>
+        <span>Resume Signal</span>
+      </a>
+      <a class="header-link" href="#how-it-works">How it works</a>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="eyebrow"><span></span> Private resume feedback</div>
+        <h1>Stop sending resumes that disappear into the void.</h1>
+        <p class="hero-copy">Paste your resume and the job description. Get a practical signal, not a vague score, before you apply.</p>
+        <div class="hero-proof">
+          <span>Runs in your browser</span>
+          <span>No account required</span>
+          <span>No resume uploaded</span>
+        </div>
+      </section>
+
+      <section class="checker shell" aria-labelledby="checker-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Free tool</p>
+            <h2 id="checker-title">Find the weak signals</h2>
+          </div>
+          <button id="sample-button" class="button button-quiet" type="button">Try a sample</button>
+        </div>
+
+        <div class="input-grid">
+          <label class="field">
+            <span>Your resume</span>
+            <textarea id="resume-input" placeholder="Paste the plain text of your resume here..." spellcheck="false"></textarea>
+            <small id="resume-count">0 words</small>
+          </label>
+          <label class="field">
+            <span>Target job description</span>
+            <textarea id="job-input" placeholder="Paste the job description here..." spellcheck="false"></textarea>
+            <small id="job-count">0 words</small>
+          </label>
+        </div>
+
+        <div class="checker-actions">
+          <button id="analyze-button" class="button button-primary" type="button">Analyze my resume <span>-></span></button>
+          <button id="clear-button" class="button button-quiet" type="button">Clear</button>
+          <p id="form-message" class="form-message" role="status"></p>
+        </div>
+
+        <section id="results" class="results" aria-live="polite" hidden>
+          <div class="score-panel">
+            <div class="score-ring"><strong id="score-value">0</strong><span>/ 100</span></div>
+            <div>
+              <p class="eyebrow">Resume signal</p>
+              <h3 id="score-title">Your result</h3>
+              <p id="score-summary"></p>
+            </div>
+          </div>
+          <div class="result-grid">
+            <article class="result-card"><span class="result-label">Keyword match</span><strong id="keyword-score">0%</strong><p id="keyword-note"></p></article>
+            <article class="result-card"><span class="result-label">Structure</span><strong id="structure-score">0/4</strong><p id="structure-note"></p></article>
+            <article class="result-card"><span class="result-label">Impact language</span><strong id="impact-score">0%</strong><p id="impact-note"></p></article>
+          </div>
+          <div class="recommendations">
+            <div class="recommendation-heading"><span class="eyebrow">Next moves</span><span class="privacy-pill">Private on this device</span></div>
+            <ul id="recommendation-list"></ul>
+          </div>
+        </section>
+      </section>
+
+      <section id="how-it-works" class="how shell">
+        <div class="section-heading"><div><p class="eyebrow">Why this is different</p><h2>Useful feedback before the application.</h2></div></div>
+        <div class="feature-grid">
+          <article><span class="feature-number">01</span><h3>Evidence, not a mystery score</h3><p>See which job terms are missing and which resume sections need work.</p></article>
+          <article><span class="feature-number">02</span><h3>Built for the actual job</h3><p>The checker compares your resume with the role you want, not a generic checklist.</p></article>
+          <article><span class="feature-number">03</span><h3>Private by default</h3><p>Your text stays in your browser in this free version. Nothing is sent to a server.</p></article>
+        </div>
+      </section>
+
+      <section class="offer shell">
+        <div><p class="eyebrow">The full system is coming next</p><h2>Turn one good application into a repeatable job search.</h2><p>Resume templates, cover letter prompts, interview scripts and an application tracker in one practical kit.</p></div>
+        <button class="button button-dark" type="button" id="notify-button">Get the full kit <span>-></span></button>
+      </section>
+    </main>
+
+    <footer class="site-footer shell"><span>Resume Signal</span><span>Built for clearer applications.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
