@@ -7,7 +7,7 @@ const stopWords = new Set('a an and are as at be by for from has in is it of on 
 const impactWords = new Set('built created improved increased reduced delivered launched led managed optimized generated grew saved automated designed analyzed owned'.split(' '));
 const sectionNames = ['experience', 'education', 'skills', 'summary'];
 
-const sampleResume = `Product marketing specialist with 4 years of experience helping SaaS teams grow.
+const samples = [{ resume: `Product marketing specialist with 4 years of experience helping SaaS teams grow.
 
 Experience
 Marketing Specialist, Northstar Labs
@@ -18,9 +18,15 @@ Education
 BA in Communications
 
 Skills
-Content strategy, customer research, analytics, HubSpot, Google Analytics`;
+Content strategy, customer research, analytics, HubSpot, Google Analytics`, job: `We are looking for a Product Marketing Manager to own go-to-market strategy, customer research, product launches, positioning, messaging, analytics, and cross-functional collaboration. Experience with SaaS, HubSpot, and Google Analytics is preferred.` }, { resume: `Frontend developer with 5 years building accessible web products.
 
-const sampleJob = `We are looking for a Product Marketing Manager to own go-to-market strategy, customer research, product launches, positioning, messaging, analytics, and cross-functional collaboration. Experience with SaaS, HubSpot, and Google Analytics is preferred.`;
+Experience
+Frontend Engineer, Brightline
+Built React interfaces, reduced page load time by 42%, and shipped reusable TypeScript components.
+
+Skills
+React, TypeScript, JavaScript, accessibility, testing, performance`, job: `We need a frontend engineer to build React and TypeScript features, improve web performance, write tests, collaborate with product designers, and deliver accessible user experiences.` }];
+let sampleIndex = 0;
 
 function words(text) {
   return (text.toLowerCase().match(/[a-z][a-z+.#-]{2,}/g) || []).filter((word) => !stopWords.has(word));
@@ -81,8 +87,10 @@ resumeInput.addEventListener('input', () => updateCount(resumeInput, document.qu
 jobInput.addEventListener('input', () => updateCount(jobInput, document.querySelector('#job-count')));
 document.querySelector('#analyze-button').addEventListener('click', analyze);
 document.querySelector('#sample-button').addEventListener('click', () => {
-  resumeInput.value = sampleResume;
-  jobInput.value = sampleJob;
+  const sample = samples[sampleIndex % samples.length];
+  sampleIndex += 1;
+  resumeInput.value = sample.resume;
+  jobInput.value = sample.job;
   updateCount(resumeInput, document.querySelector('#resume-count'));
   updateCount(jobInput, document.querySelector('#job-count'));
   message.textContent = 'Sample loaded. Click Analyze my resume.';
